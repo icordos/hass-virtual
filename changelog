@@ -1,3 +1,6 @@
+0.9.5:
+  Add virtual speaker platform.
+  Document speaker configuration and tidy info copy.
 0.9.4:
   Fix deprecation warnings. (Thanks @Tony763)
 0.9.3:

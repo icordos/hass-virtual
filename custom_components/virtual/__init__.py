@@ -29,7 +29,7 @@ from .const import *
 from .cfg import BlendedCfg, UpgradeCfg
 
 
-__version__ = '0.9.4'
+__version__ = '0.9.5'
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -47,6 +47,8 @@ SERVICE_SCHEMA = vol.Schema({
     vol.Required('value'): cv.boolean,
 })
 
+SPEAKER_PLATFORM = getattr(Platform, "SPEAKER", Platform.MEDIA_PLAYER)
+
 VIRTUAL_PLATFORMS = [
     Platform.BINARY_SENSOR,
     Platform.COVER,
@@ -59,6 +61,9 @@ VIRTUAL_PLATFORMS = [
     Platform.SWITCH,
     Platform.VALVE
 ]
+
+if SPEAKER_PLATFORM not in VIRTUAL_PLATFORMS:
+    VIRTUAL_PLATFORMS.append(SPEAKER_PLATFORM)
 
 
 def str_to_bool(value) -> bool:
@@ -124,7 +129,7 @@ async def async_setup(hass, config):
         _LOGGER.debug("setting up old virtual components")
         hass.data[COMPONENT_CONFIG][CONF_YAML_CONFIG] = True
 
-        @verify_domain_control(COMPONENT_DOMAIN)
+        @verify_domain_control(hass, COMPONENT_DOMAIN)
         async def async_virtual_service_set_available(call) -> None:
             """Call virtual service handler."""
             _LOGGER.info("{} service called".format(call.service))
@@ -185,7 +190,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await hass.config_entries.async_forward_entry_setups(entry, VIRTUAL_PLATFORMS)
 
     # Install service handler.
-    @verify_domain_control(COMPONENT_DOMAIN)
+    @verify_domain_control(hass, COMPONENT_DOMAIN)
     async def async_virtual_service_set_available(call) -> None:
         """Call virtual service handler."""
         _LOGGER.info(f"{call.service} service called")

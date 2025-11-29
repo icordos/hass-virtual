@@ -427,6 +427,28 @@ You only need one of `speed` or `speed_count`.
 - `direction`; if `True` then fan can run in 2 directions
 - `oscillate`; if `True` then fan can be set to oscillate
 
+## Speakers
+
+To add a virtual speaker use the following:
+
+```yaml
+Test Speaker:
+- platform: speaker
+  initial_value: 'on'
+  initial_volume: 0.4
+  initial_muted: false
+  volume_step: 0.05
+  support_volume_set: true
+  support_volume_step: true
+  support_mute: true
+```
+
+Speaker entities expose on/off, mute and volume controls. Use:
+- `initial_volume`; float `0.0-1.0` used when Home Assistant starts (defaults to `0.4`).
+- `volume_step`; increment applied by the built-in `volume_up`/`volume_down` services (defaults to `0.05`).
+- `support_volume_set`, `support_volume_step`, `support_mute`; disable individual capabilities if you want to limit what the UI exposes.
+- `initial_muted`; whether the speaker loads in a muted state.
+
 ## Covers
 
 To add a virtual cover use the following:
@@ -532,4 +554,3 @@ This service will turn off a binary sensor.
 - `gps`; GPS coordinates
 
 Move a device tracker. You use one of the parameters.
-

@@ -303,7 +303,7 @@ class BlendedCfg(object):
 
             for entity in entities:
 
-                platform = entity.pop(CONF_PLATFORM)
+                platform = _platform_to_runtime(entity.pop(CONF_PLATFORM))
                 device_class = entity.get(CONF_CLASS, None)
 
                 # Figure out the name. We use the one provided and if that isn't
@@ -421,10 +421,20 @@ class UpgradeCfg(object):
         devices = {}
 
         # Add in the easily formatted devices.
-        for platform in [Platform.BINARY_SENSOR, Platform.SENSOR,
-                         Platform.FAN, Platform.LIGHT,
-                         Platform.LOCK, Platform.SWITCH]:
-            devices = _parse_old_config(devices, config.get(platform, []), str(platform))
+        speaker_platform = SPEAKER_RUNTIME_PLATFORM
+        supported_platforms = [
+            Platform.BINARY_SENSOR,
+            Platform.SENSOR,
+            Platform.FAN,
+            Platform.LIGHT,
+            Platform.LOCK,
+            Platform.SWITCH,
+            speaker_platform,
+        ]
+
+        for platform in supported_platforms:
+            domain = _platform_to_runtime(_platform_value(platform))
+            devices = _parse_old_config(devices, config.get(platform, []), domain)
 
         # Device tracker is awkward, we have to split it out and fake looking
         # like the other entities.
@@ -473,3 +483,15 @@ class UpgradeCfg(object):
             ATTR_GROUP_NAME: IMPORTED_GROUP_NAME,
             ATTR_FILE_NAME: default_config_file(hass)
         }
+SPEAKER_RUNTIME_PLATFORM = getattr(Platform, "SPEAKER", Platform.MEDIA_PLAYER)
+SPEAKER_RUNTIME_DOMAIN = SPEAKER_RUNTIME_PLATFORM.value if isinstance(SPEAKER_RUNTIME_PLATFORM, Platform) else SPEAKER_RUNTIME_PLATFORM
+
+
+def _platform_to_runtime(platform: str) -> str:
+    if platform == "speaker":
+        return SPEAKER_RUNTIME_DOMAIN
+    return platform
+
+
+def _platform_value(platform):
+    return platform.value if isinstance(platform, Platform) else platform
