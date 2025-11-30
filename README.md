@@ -449,6 +449,34 @@ Speaker entities expose on/off, mute and volume controls. Use:
 - `support_volume_set`, `support_volume_step`, `support_mute`; disable individual capabilities if you want to limit what the UI exposes.
 - `initial_muted`; whether the speaker loads in a muted state.
 
+## Climate
+
+To add a virtual thermostat use the following:
+
+```yaml
+Test Thermostat:
+- platform: climate
+  name: Home2.Kitchen.Thermostat
+  initial_hvac_mode: "heat"   # off / heat / cool / auto
+  initial_temperature: 21      # °C
+  initial_current_temperature: 21
+  min_temp: 16
+  max_temp: 28
+  target_temp_step: 0.5
+  hvac_modes:
+    - off
+    - heat
+    - cool
+    - auto
+```
+
+These entities expose the standard Home Assistant climate UI. Configuration keys:
+- `initial_hvac_mode`; HVAC mode persisted between restarts.
+- `initial_temperature` / `initial_current_temperature`; default target/current readings.
+- `min_temp`, `max_temp`; clamp the setpoint range.
+- `target_temp_step`; the amount a setpoint changes per adjustment.
+- `hvac_modes`; restrict the set of supported modes (values must match `HVACMode` names).
+
 ## Covers
 
 To add a virtual cover use the following:

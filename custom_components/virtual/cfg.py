@@ -429,6 +429,7 @@ class UpgradeCfg(object):
             Platform.LIGHT,
             Platform.LOCK,
             Platform.SWITCH,
+            Platform.CLIMATE,
             speaker_platform,
         ]
 

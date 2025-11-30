@@ -29,7 +29,7 @@ from .const import *
 from .cfg import BlendedCfg, UpgradeCfg
 
 
-__version__ = '0.9.5'
+__version__ = '0.9.6'
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -51,6 +51,7 @@ SPEAKER_PLATFORM = getattr(Platform, "SPEAKER", Platform.MEDIA_PLAYER)
 
 VIRTUAL_PLATFORMS = [
     Platform.BINARY_SENSOR,
+    Platform.CLIMATE,
     Platform.COVER,
     Platform.DEVICE_TRACKER,
     Platform.FAN,

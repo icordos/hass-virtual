@@ -19,6 +19,7 @@ It provides:
 * Virtual fans
 * Virtual lights
 * Virtual locks
+* Virtual climate
 * Virtual sensors
 * Virtual speakers
 * Virtual switches
